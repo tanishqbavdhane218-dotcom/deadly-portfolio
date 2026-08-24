@@ -1,9 +1,9 @@
 import React from 'react';
-import { Youtube, Gamepad2, Trophy, ExternalLink, Mail, Shield, Sword, Sparkles } from 'lucide-react';
+import { Gamepad2, Trophy, ExternalLink, Mail, Shield, Sword, Sparkles, Video } from 'lucide-react';
 
 export default function Portfolio() {
   const stats = [
-    { label: 'Subscribers', value: '300+', icon: Youtube, color: 'text-red-500' },
+    { label: 'Subscribers', value: '300+', icon: Video, color: 'text-red-500' },
     { label: 'Focus', value: 'Minecraft 1.9+ PvP', icon: Sword, color: 'text-amber-400' },
     { label: 'Specialty', value: 'SMP & Live Events', icon: Gamepad2, color: 'text-indigo-400' },
   ];
@@ -34,9 +34,13 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-[#0b0f17] text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+      {/* Background Ambient Glow */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-indigo-600/10 via-purple-600/5 to-transparent blur-3xl pointer-events-none" />
 
+      {/* Main Container */}
       <main className="relative max-w-4xl mx-auto px-6 py-16 space-y-20">
+        
+        {/* Hero Section */}
         <section className="space-y-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 border-b border-slate-800/80 pb-12">
           <div className="space-y-4 max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider">
@@ -49,6 +53,7 @@ export default function Portfolio() {
               Minecraft Java Creator specializing in 1.9+ PvP mechanics, technical SMP survival, high-stakes events, and streaming.
             </p>
 
+            {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 pt-2 justify-center sm:justify-start">
               <a
                 href="https://youtube.com"
@@ -56,7 +61,10 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-medium transition-all shadow-lg shadow-red-600/20"
               >
-                <Youtube className="w-5 h-5" /> YouTube Channel
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                YouTube Channel
               </a>
               <a
                 href="#contact"
@@ -67,6 +75,7 @@ export default function Portfolio() {
             </div>
           </div>
 
+          {/* Profile Badge */}
           <div className="relative group">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 to-red-500 opacity-30 group-hover:opacity-60 blur transition duration-500" />
             <div className="relative w-40 h-40 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center p-4 text-center">
@@ -76,6 +85,7 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* Highlight Stats */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {stats.map((stat, idx) => {
             const IconComponent = stat.icon;
@@ -93,6 +103,7 @@ export default function Portfolio() {
           })}
         </section>
 
+        {/* Projects Grid */}
         <section className="space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -135,6 +146,7 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* Contact Footer */}
         <section id="contact" className="p-8 rounded-3xl bg-gradient-to-r from-indigo-950/40 via-slate-900 to-slate-900 border border-indigo-500/20 text-center space-y-4">
           <h2 className="text-2xl font-bold text-white">Let's Collaborate</h2>
           <p className="text-slate-400 text-sm max-w-md mx-auto">
